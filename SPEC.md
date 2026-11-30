@@ -6,10 +6,10 @@ This is the durable agreement between the learner and agent. Keep it concise and
 
 ## Current stage
 
-- Stage: Baseline ready to try; brand decisions pending.
+- Stage: Postmodernist direction implemented and kept; repository completion remains pending.
 - Current feature: `BRAND-001` — first branded storefront and live style guide.
-- Status: Pending learner scope agreement.
-- Next small decision: Confirm the first slice after trying the neutral storefront.
+- Status: Storefront, guide, and paired annotated previews exist; the chosen postmodernist palette, typography, and layered presentation are applied to the live identity.
+- Next small decision: Prepare a selective BRAND-001 PR for learner review; the merge decision remains pending.
 
 ## Product boundary
 
@@ -19,24 +19,24 @@ The product is the same white T-shirt throughout the comparison. The baseline of
 
 The primary need guides the page. Give the secondary card one contrasting need to check that same page; keep both cards brief.
 
-| Tiny card                             | Primary audience          | Secondary audience        |
-| ------------------------------------- | ------------------------- | ------------------------- |
-| Person in a concrete situation        | Not chosen yet            | Not chosen yet            |
-| Goal or meaning they seek             | Not chosen yet            | Not chosen yet            |
-| Concern before choosing               | Not chosen yet            | Not chosen yet            |
-| What the page should help them decide | Not chosen yet            | Not chosen yet            |
-| Evidence or assumption                | Assumption; not validated | Assumption; not validated |
+| Tiny card                             | Primary audience                                                              | Secondary audience                                           |
+| ------------------------------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| Person in a concrete situation        | Someone spending summer time outdoors in hot weather                          | Someone choosing a tee who prefers no printed design         |
+| Goal or meaning they seek             | Seek a short-sleeve option they expect to feel ready for outdoor summer plans | Keep their look plain and undecorated                        |
+| Concern before choosing               | May compare it with a cheaper option if the plain tee seems interchangeable   | Wants a simple, low-fuss choice without decorative noise     |
+| What the page should help them decide | Whether a short-sleeve tee suits their outdoor summer occasion                | Whether the tee fits their everyday, no-graphic style        |
+| Evidence or assumption                | Working brand hypothesis; not validated by customer research                  | Working brand hypothesis; not validated by customer research |
 
 ## Early brand brief
 
-| Decision                                 | Agreement      |
-| ---------------------------------------- | -------------- |
-| Brand name                               | Not chosen yet |
-| One-sentence promise                     | Not chosen yet |
-| Primary archetype: the brand's character | Not chosen yet |
-| Three voice traits                       | Not chosen yet |
-| One example line in this voice           | Not chosen yet |
-| Learner's predicted audience effect      | Not chosen yet |
+| Decision                                 | Agreement                                                                                                                 |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Brand name                               | MASSIV shirt                                                                                                              |
+| One-sentence promise                     | A straightforward tee for summer days                                                                                     |
+| Primary archetype: the brand's character | Everyperson — familiar, inclusive, community-minded                                                                       |
+| Three voice traits                       | Inclusive, cool, plain                                                                                                    |
+| One example line in this voice           | “Plain and ready for the warmest plan.”                                                                                   |
+| Learner's predicted audience effect      | Learner predicts vibrant color will feel more enticing than the restrained modernist direction; not tested with visitors. |
 
 ## Visual decision
 
@@ -44,25 +44,26 @@ Compare two small hero previews before building the whole page. Hold the product
 
 A simple original SVG wordmark is enough. Show small-size and one-color presentations; they may use the same asset when it works.
 
-| Item                                              | Agreement or evidence |
-| ------------------------------------------------- | --------------------- |
-| Shared headline / support / action                | Not chosen yet        |
-| Modernist preview, reference, and annotations     | Not chosen yet        |
-| Postmodernist preview, reference, and annotations | Not chosen yet        |
-| Chosen direction and reason                       | Not chosen yet        |
-| Original SVG logo                                 | Not chosen yet        |
-| Monochrome and small-size variants                | Not chosen yet        |
-| Logo review at actual use size                    | Not checked yet       |
-| Shared palette, typography, spacing, and assets   | Not chosen yet        |
+| Item                                              | Agreement or evidence                                                                                                                                                                                                                                                                                                       |
+| ------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Shared headline / support / action                | “MASSIV shirt. A straightforward tee for warm days.” / “Choose a size.” / Add to demo bag                                                                                                                                                                                                                                   |
+| Modernist preview, reference, and annotations     | [Paired preview](public/explorations/brand-001-directions.html); V&A, Christian Dell, _Dell-Lampe Type K_ (1929). Ordered hierarchy informed by its compact, task-oriented object and repeated components. Intended effect: calm, direct choice. Risk: may feel generic without audience/voice cues.                        |
+| Postmodernist preview, reference, and annotations | [Paired preview](public/explorations/brand-001-directions.html); V&A, Martine Bedin, _Super_ lamp prototype for Memphis (1981). Offset blocks, mixed scale, and layering reference its repeated colored forms and playful object language. Intended effect: plainness as confident choice. Risk: may distract or feel busy. |
+| Chosen direction and reason                       | Postmodernist. Learner says its vibrant colors feel more enticing; the modernist preview felt too plain and boring. This is a design hypothesis, not measured audience response.                                                                                                                                            |
+| Applied live direction                            | Shared sunshine-yellow, cobalt, and coral tokens, serif display type, layered product framing, and matching guide specimens now connect the storefront and style guide.                                                                                                                                                     |
+| Original SVG logo                                 | [public/assets/wordmark.svg](public/assets/wordmark.svg)                                                                                                                                                                                                                                                                    |
+| Monochrome and small-size variants                | Wordmark reviewed at header and one-color render in the live guide                                                                                                                                                                                                                                                          |
+| Logo review at actual use size                    | Confirmed in the storefront header and guide, retained at a readable small size                                                                                                                                                                                                                                             |
+| Shared palette, typography, spacing, and assets   | Shared across [public/styles.css](public/styles.css), [public/index.html](public/index.html), and [public/styleguide.html](public/styleguide.html)                                                                                                                                                                          |
 
 ## Ethical persuasion
 
 Choose two applications that help the visitor make a voluntary, informed decision. Record their real implementation and mechanism rather than a principle name alone. Required size selection or validation alone does not establish consistency. Do not invent social proof, scarcity, authority, or product facts.
 
-| Principle      | Actual copy or interaction | Visitor benefit / factual support |
-| -------------- | -------------------------- | --------------------------------- |
-| Not chosen yet | Not chosen yet             | Not chosen yet                    |
-| Not chosen yet | Not chosen yet             | Not chosen yet                    |
+| Principle   | Actual copy or interaction                                                           | Visitor benefit / factual support                                                                                               |
+| ----------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
+| Reciprocity | “Style note: For a winter layer, a white tee contrasts clearly with a black jacket.” | Free, practical outfit guidance using the visitor's own clothes; a visual contrast suggestion, not a product-performance claim. |
+| Unity       | “Planning a picnic with friends? A plain tee can be part of the plan.”               | Direct visitor invitation for a shared summer activity; avoids implying that other customers wear or recommend the shirt.       |
 
 ## BRAND-001 — first branded storefront and live style guide
 
@@ -82,10 +83,18 @@ Keep when:
 
 Write a short result and link only evidence that exists. A passing browser check is evidence for its assertions, not customer research or proof of full accessibility.
 
-| Spec ID   | Files           | Issue / PR      | Actual checks and observations            |
-| --------- | --------------- | --------------- | ----------------------------------------- |
-| BRAND-001 | Not changed yet | Not created yet | Not run yet; learner observations pending |
+| Spec ID   | Files                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | Issue / PR                                                                        | Actual checks and observations                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| BRAND-001 | [public/index.html](public/index.html), [public/styles.css](public/styles.css), [public/styleguide.html](public/styleguide.html), [public/studio.html](public/studio.html), [public/assets/white-shirt.svg](public/assets/white-shirt.svg), [public/assets/wordmark.svg](public/assets/wordmark.svg), [public/explorations/brand-001-directions.html](public/explorations/brand-001-directions.html), [tests/browser/studio.spec.js](tests/browser/studio.spec.js), [dev-reload.mjs](dev-reload.mjs) | [Issue #1](https://github.com/DecearingApple/is117-brand-studio-project/issues/1) | `npm.cmd run check` (2026-11-30) passed: Prettier, ESLint, HTML validation, Stylelint, 7 server tests, and 11 Chromium browser tests (including axe). The first run could not start because Chromium was missing; `npm.cmd run setup:browser` installed it and the rerun passed. The preview test asserts identical kicker, headline, support, action, and loaded shirt image, alongside different typography and a transparent shirt background. AI browser inspection found the directions side-by-side at 1280px and stacked at 390px, with images loaded and no horizontal overflow; the storefront, guide, and studio shared palette/type and had no overflow at 1280px and 375px. Learner's earlier observations: clean/professional impression, visible keyboard focus, readable at 400% zoom, sideways scrolling at 500%; later at about 375px: “Readable and no sideways scrolling.” Learner chose to keep the current design; PR review and merge remain pending. The color effect is a design hypothesis, not visitor research. |
 
 ## Later
 
-No follow-up is selected. After keeping `BRAND-001`, choose one next cycle: perhaps a brand story, a supported fit guide, or richer demo-bag behavior. Agree its scope and add one new spec ID at that time.
+Selected next cycle: `BRAND-002` — a compact brand-story page for the MASSIV shirt identity.
+
+### BRAND-002 — brand story page
+
+**Scope:** add one simple story page explaining why the plain white T-shirt still has a clear point of view. Keep the same storefront style, voice, and visual direction. Do not add checkout or other product-system features.
+
+| Spec ID   | Files                                                       | Issue / PR      | Actual checks and observations                                                                                                      |
+| --------- | ----------------------------------------------------------- | --------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| BRAND-002 | Local untracked draft intentionally excluded from BRAND-001 | Not created yet | Learner chose to keep BRAND-002 separate until BRAND-001 is reviewed and kept. No separate issue, branch, or story-page review yet. |

@@ -1,18 +1,18 @@
 /* Shared brand tokens. Change these after you agree on your brand direction.
    Both the storefront and the live style guide use this file. */
 :root {
-  --color-paper: #f6f5f0;
-  --color-ink: #171a18;
-  --color-muted: #5a615b;
-  --color-line: #d1d5cc;
-  --color-accent: #e3ef56;
-  --color-soft: #e8eae1;
+  --color-paper: #fff8f1;
+  --color-ink: #171d2b;
+  --color-muted: #4c5562;
+  --color-line: #252b35;
+  --color-accent: #f0c84b;
+  --color-soft: #f8efe2;
+  --color-cobalt: #3447b6;
+  --color-coral: #e85c43;
   --color-white: #fff;
   --color-danger: #992e28;
-  --font-body:
-    system-ui, -apple-system, blinkmacsystemfont, "Segoe UI", sans-serif;
-  --font-display:
-    system-ui, -apple-system, blinkmacsystemfont, "Segoe UI", sans-serif;
+  --font-body: "Segoe UI", "Helvetica Neue", arial, sans-serif;
+  --font-display: georgia, "Times New Roman", serif;
   --font-mono: ui-monospace, sfmono-regular, consolas, monospace;
   --space-1: 0.5rem;
   --space-2: 1rem;
@@ -185,7 +185,8 @@ p + p {
   align-items: center;
   gap: 1.5rem;
   padding: 0.8rem 3rem;
-  background: var(--color-accent);
+  background: var(--color-cobalt);
+  color: var(--color-white);
   font-size: 0.73rem;
   line-height: 1.5;
 }
@@ -264,7 +265,18 @@ p + p {
 
 .product-visual {
   position: relative;
-  background: var(--color-soft);
+  isolation: isolate;
+  background: var(--color-cobalt);
+  padding: 0.75rem;
+}
+
+.product-visual::before {
+  position: absolute;
+  z-index: -1;
+  inset: 1.2rem 0.35rem 4rem 1.3rem;
+  background: var(--color-coral);
+  content: "";
+  transform: rotate(3deg);
 }
 
 .visual-label {
@@ -274,13 +286,17 @@ p + p {
   display: flex;
   justify-content: space-between;
   gap: 1rem;
+  padding: 0.45rem 0.65rem;
+  background: var(--color-coral);
   font-size: 0.6rem;
+  font-weight: 650;
 }
 
 .shirt-image {
   width: 100%;
   height: auto;
   aspect-ratio: 800 / 880;
+  background: var(--color-accent);
   object-fit: contain;
 }
 
@@ -290,7 +306,8 @@ p + p {
   justify-content: space-between;
   gap: 1rem;
   padding: 1.2rem 1.4rem;
-  border-top: 1px solid var(--color-line);
+  border-top: 2px solid var(--color-ink);
+  background: var(--color-accent);
   font-size: 0.59rem;
 }
 
@@ -314,6 +331,25 @@ p + p {
   line-height: 1.5;
   margin-top: 1.8rem;
   letter-spacing: -0.025em;
+}
+
+.feature-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.4rem;
+}
+
+.feature-pills span {
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--color-line);
+  border-radius: 0;
+  background: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: 0.59rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-ink);
 }
 
 .product-description {
@@ -403,6 +439,15 @@ legend {
     border-color 150ms ease;
 }
 
+.feature-pills span:nth-child(1) {
+  background: var(--color-cobalt);
+  color: var(--color-white);
+}
+
+.feature-pills span:nth-child(3) {
+  background: var(--color-coral);
+}
+
 .size-option input:checked + span {
   background: var(--color-ink);
   border-color: var(--color-ink);
@@ -452,12 +497,13 @@ legend {
 }
 
 .button-primary {
-  background: var(--color-ink);
-  color: var(--color-paper);
+  background: var(--color-cobalt);
+  color: var(--color-white);
+  box-shadow: 4px 4px 0 var(--color-ink);
 }
 
 .button-primary:hover {
-  background: var(--color-accent);
+  background: var(--color-coral);
   color: var(--color-ink);
 }
 
@@ -612,11 +658,14 @@ legend {
 
 /* Shared editorial pages */
 .page-hero {
+  position: relative;
   padding-block: 4.5rem 3.8rem;
+  padding-inline: 1.5rem;
   display: grid;
   grid-template-columns: 1.25fr 0.75fr;
   align-items: end;
   gap: 1.3rem 4rem;
+  background: var(--color-accent);
 }
 
 .page-hero > .eyebrow {
@@ -706,8 +755,9 @@ legend {
 }
 
 .decision-grid > div {
-  border-top: 1px solid var(--color-line);
-  padding-top: 0.8rem;
+  border-top: 4px solid var(--color-coral);
+  padding: 0.8rem;
+  background: var(--color-soft);
 }
 
 .decision-grid h3 {
@@ -734,7 +784,7 @@ legend {
   display: grid;
   place-items: center;
   padding: 3rem;
-  background: var(--color-white);
+  background: var(--color-accent);
   border: 1px solid var(--color-line);
 }
 
@@ -785,7 +835,7 @@ legend {
 
 .palette-grid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
   gap: 0.65rem;
 }
 
@@ -1178,7 +1228,7 @@ legend {
   }
 
   .palette-grid {
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(3, 1fr);
   }
 
   .color-swatch {
