@@ -57,6 +57,58 @@ test("keyboard: the skip link reaches main and the size controls work without a 
   await expect(page.locator("#bag-count")).toHaveText("1");
 });
 
+test("direction previews keep content constant and visual treatments distinct", async ({
+  page,
+}) => {
+  await page.goto("/explorations/brand-001-directions.html");
+
+  const copy = await page
+    .locator(".hero-copy")
+    .evaluateAll((columns) =>
+      columns.map((column) =>
+        Array.from(
+          column.querySelectorAll(
+            ".hero-kicker, h3, .hero-support, .preview-action",
+          ),
+        ).map((element) => element.textContent.trim()),
+      ),
+    );
+  expect(copy[0]).toEqual(copy[1]);
+
+  const images = await page.locator(".hero-image img").evaluateAll((elements) =>
+    elements.map((image) => ({
+      src: image.getAttribute("src"),
+      loaded: image.complete && image.naturalWidth > 0,
+    })),
+  );
+  expect(images[0].src).toBe(images[1].src);
+  expect(images.every((image) => image.loaded)).toBe(true);
+
+  const treatment = await page
+    .locator(
+      ".direction-modernist .hero-copy h3, .direction-postmodernist .hero-copy h3",
+    )
+    .evaluateAll((elements) =>
+      elements.map((element) => getComputedStyle(element).fontFamily),
+    );
+  expect(treatment[0]).not.toBe(treatment[1]);
+
+  const shirtBackgroundAlpha = await page
+    .locator(".direction-modernist .hero-image img")
+    .evaluate((image) => {
+      const canvas = document.createElement("canvas");
+      canvas.width = image.naturalWidth;
+      canvas.height = image.naturalHeight;
+      const context = canvas.getContext("2d");
+      if (!context) {
+        throw new Error("Unable to inspect the shirt illustration.");
+      }
+      context.drawImage(image, 0, 0);
+      return context.getImageData(0, 0, 1, 1).data[3];
+    });
+  expect(shirtBackgroundAlpha).toBe(0);
+});
+
 for (const route of ["/", "/styleguide.html", "/studio.html"]) {
   test(`page integrity and automated accessibility: ${route}`, async ({
     page,
