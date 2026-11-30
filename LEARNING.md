@@ -5,7 +5,7 @@ AI-drafted task evidence, not a transcript or grade. This file may be public: re
 - **Feature context:** BRAND-001 storefront evidence; BRAND-002 selected as a possible next feature and deferred
 - **Date:** 2026-11-12
 - **Conversation context available:** Current conversation
-- **Review status:** Learner reviewed the updated summary and validation notes on 2026-11-30; no corrections requested.
+- **Review status:** Learner confirmed the post-merge summary is accurate on 2026-11-30; no corrections requested.
 
 ## Student contributions
 
@@ -18,9 +18,9 @@ AI-drafted task evidence, not a transcript or grade. This file may be public: re
 
 ## AI work and evidence links
 
-- **Work performed by AI:** Implemented the MASSIV shirt storefront and live guide, researched V&A references, created two annotated previews with identical content, applied the chosen postmodernist treatment, and kept the BRAND-002 story draft out of BRAND-001 navigation/styles. Added a browser assertion for matching preview copy/action and ran `npm.cmd run check` successfully after installing the missing Chromium browser. AI browser inspection checked the paired previews at desktop and narrow widths, plus storefront, guide, and studio at 1280px and 375px for shared palette/type, loaded images, and horizontal overflow. The task now requests a BRAND-001 PR for review; no PR has been opened, and merge remains pending.
+- **Work performed by AI:** Implemented the MASSIV shirt storefront and live guide, researched V&A references, created two annotated previews with identical content, applied the chosen postmodernist treatment, and kept the BRAND-002 story draft out of BRAND-001 navigation/styles. Added a browser assertion for matching preview copy/action and ran `npm.cmd run check` successfully after installing the missing Chromium browser. AI browser inspection checked the paired previews at desktop and narrow widths, plus storefront, guide, and studio at 1280px and 375px for shared palette/type, loaded images, and horizontal overflow. Prepared and opened PR #2 with the repository template; the learner reviewed it and chose to merge. GitHub confirmed PR #2 merged into `main` on 2026-11-30. The final Actions `check` passed; Pages jobs were skipped, so no deployment occurred.
 - **SPEC, issue/PR, actual checks and artifacts:** [SPEC.md](SPEC.md); [Issue #1](https://github.com/DecearingApple/is117-brand-studio-project/issues/1); [public/index.html](public/index.html); [public/styleguide.html](public/styleguide.html); [public/styles.css](public/styles.css); [public/explorations/brand-001-directions.html](public/explorations/brand-001-directions.html); [tests/browser/studio.spec.js](tests/browser/studio.spec.js); [dev-reload.mjs](dev-reload.mjs).
 
-**Current status:** Postmodernist is the learner's chosen direction and is implemented in the live storefront and guide. The updated check passed; AI browser inspection and learner-reported observations are distinguished above. Learner chose to keep the implementation. PR review and merge remain pending; BRAND-002 remains deferred.
+**Current status:** BRAND-001 and the chosen postmodernist direction are merged into `main`; GitHub Actions checks passed. No Pages deployment was performed. The learner-approved BRAND-002 story idea remains deferred.
 
-**Next step:** Review the proposed BRAND-001 PR, then decide whether to keep and merge it. Keep BRAND-002 separate.
+**Next step:** Review this post-merge status update. If continuing later, start with the optional BRAND-002 story page and its visitor need.

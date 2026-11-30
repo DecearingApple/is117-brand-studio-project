@@ -2,7 +2,9 @@
 
 **The same white T-shirt can carry very different meanings.** Develop a brand for it with an AI collaborator, then make those decisions visible in a professional website and a live style guide.
 
-This template starts with a working, deliberately neutral storefront. Your audience, name, promise, logo, voice, and visual direction are **not chosen yet**. You make the decisions; the agent helps you explore, build, check, and revise them.
+This template starts with a working, deliberately neutral storefront. In this repository, **BRAND-001 is complete and merged**: the MASSIV shirt storefront, paired hero previews, original wordmark, and live style guide are recorded in [PR #2](https://github.com/DecearingApple/is117-brand-studio-project/pull/2). See [SPEC.md](SPEC.md) for the agreed decisions and checks, and [LEARNING.md](LEARNING.md) for the reviewed short evidence record.
+
+GitHub Actions checks passed for BRAND-001. GitHub Pages publishing was skipped; the site has not been deployed. The optional BRAND-002 story page remains a separate next step.
 
 **A short record, visible to you:** your AI coach updates [LEARNING.md](LEARNING.md) with brief task-related explanations, observations and help received. It is AI-drafted, not a full transcript, and may be public with your repository. Review it and correct or remove excerpts before they are committed or pushed. Your instructor uses it alongside the project with this [simple three-part rubric](docs/assessment.md); the AI does not assign your grade.
 
