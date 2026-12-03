@@ -58,9 +58,10 @@ You work at your own pace. There is no required class demonstration, quiz, separ
 
 | File                                   | Purpose                                                                                                    |
 | -------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| `public/index.html`                    | Working storefront; the first branding feature is still pending                                            |
+| `public/index.html`                    | MASSIV storefront; BRAND-001 is complete and merged                                                        |
 | `public/styleguide.html`               | Live identity board using the storefront's shared styles and assets                                        |
 | `public/studio.html`                   | Short studio overview, also [available online](https://kaw393939.github.io/is117-brand-studio/studio.html) |
+| `public/research.html`                 | Draft T-shirt research page; source notes and audience hypotheses, not yet published                       |
 | [SPEC.md](SPEC.md)                     | The concise record of your chosen decisions and evidence                                                   |
 | [AGENTS.md](AGENTS.md)                 | Instructions for your AI coach                                                                             |
 | [LEARNING.md](LEARNING.md)             | Brief AI-drafted conversation evidence for you to review; no full transcript or automatic grade            |
