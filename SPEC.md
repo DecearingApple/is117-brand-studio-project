@@ -101,7 +101,7 @@ Selected next cycle: `BRAND-002` — a compact brand-story page for the MASSIV s
 
 ## Review 1 — Research — T-shirt
 
-**Status:** Research page and source notes are drafted locally; issue [#4](https://github.com/DecearingApple/is117-brand-studio-project/issues/4) is open. The page has not been published.
+**Status:** Research page and source notes are drafted on the feature branch; issue [#4](https://github.com/DecearingApple/is117-brand-studio-project/issues/4) is open and [PR #5](https://github.com/DecearingApple/is117-brand-studio-project/pull/5) is awaiting review. The page has not been published.
 
 - **Primary audience hypothesis:** a shopper choosing a plain short-sleeve tee for hot-weather outdoor plans. The learner's reason is that summer heat makes short sleeves relevant. This is not validated customer research.
 - **Alternative audience and positioning hypothesis:** a shopper comparing value for an everyday basic. The learner chose this contrast after noticing Levi's temporary sale message; that page does not establish customer preferences or a MASSIV price.
