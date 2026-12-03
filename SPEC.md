@@ -8,7 +8,7 @@ This is the durable agreement between the learner and agent. Keep it concise and
 
 - Stage: BRAND-001 kept; PR #2 merged into `main` on 2026-11-30.
 - Current feature: `BRAND-001` — first branded storefront and live style guide.
-- Status: Storefront, guide, and paired annotated previews are implemented; the learner-approved change is merged. GitHub Actions checks passed; Pages publishing was skipped and the site is not deployed.
+- Status: Storefront, guide, and paired annotated previews are implemented; the learner-approved change is merged. Pages is now enabled and the site is live at [the MASSIV storefront](https://decearingapple.github.io/is117-brand-studio-project/). The separate T-shirt Research page is recorded below.
 - Next small decision: BRAND-002, a compact story page, remains an optional later feature.
 
 ## Product boundary
@@ -101,7 +101,7 @@ Selected next cycle: `BRAND-002` — a compact brand-story page for the MASSIV s
 
 ## Review 1 — Research — T-shirt
 
-**Status:** Research page and source notes are drafted on the feature branch; issue [#4](https://github.com/DecearingApple/is117-brand-studio-project/issues/4) is open and [PR #5](https://github.com/DecearingApple/is117-brand-studio-project/pull/5) is awaiting review. The page has not been published.
+**Status:** The Research page is published at [research.html](https://decearingapple.github.io/is117-brand-studio-project/research.html). [PR #5](https://github.com/DecearingApple/is117-brand-studio-project/pull/5) merged into `main`; [Issue #4](https://github.com/DecearingApple/is117-brand-studio-project/issues/4) remains open because the required classmate GitHub peer-review issues are not yet recorded.
 
 - **Primary audience hypothesis:** a shopper choosing a plain short-sleeve tee for hot-weather outdoor plans. The learner's reason is that summer heat makes short sleeves relevant. This is not validated customer research.
 - **Alternative audience and positioning hypothesis:** a shopper comparing value for an everyday basic. The learner chose this contrast after noticing Levi's temporary sale message; that page does not establish customer preferences or a MASSIV price.
@@ -109,4 +109,4 @@ Selected next cycle: `BRAND-002` — a compact brand-story page for the MASSIV s
 - **Peer source check:** the learner reports that one classmate opened the Old Navy T-shirt page and suggested possible social/religious meanings and keeping cool as a need. The learner confirms the classmate also explained their understanding of the audience, but the exact wording was not provided. The learner approved the basic context “A short-sleeve tee avoids an extra layer on a hot day,” distinguishing it from an unverified product-specific cooling promise. This is one peer's interpretation, not customer or community research.
 - **Learner page observation (2026-12-01):** the learner said the page communicates a “casual, everyday summer feel” and the outdoor focus makes it easy to imagine the plain white T-shirt being worn in public. This is the learner's impression, not audience testing.
 - **Open work:** the required GitHub peer-review issues per classmate/project are not yet recorded. No customer interviews or preference tests have been performed. See [public/research.html](public/research.html) for the dated source notes and limits.
-- **Checks:** `npm.cmd run lint` passed; `npm.cmd test` passed (7 tests); `npm.cmd run test:e2e` passed (14 Chromium tests, including the Research page's source links, accessibility scan, and narrow-screen check); Prettier check passed for edited files. AI browser inspection at 1280px and 375px found no horizontal overflow. `npm.cmd run check` was attempted but stopped at its repository-wide formatting check, which reports issues in numerous untouched baseline files; the full check is not recorded as passed.
+- **Checks and publication:** `npm.cmd run lint` passed; `npm.cmd test` passed (7 tests); `npm.cmd run test:e2e` passed (14 Chromium tests, including the Research page's source links, accessibility scan, and narrow-screen check); Prettier check passed for edited files. GitHub Actions `check` passed on PR #5 and on the `main` run; the first merge-triggered deployment failed while retrieving the uploaded Pages artifact, then manual workflow run [#10](https://github.com/DecearingApple/is117-brand-studio-project/actions/runs/47169516063) passed both `check` and `publish`. The published Research page was opened successfully. Local `npm.cmd run check` stopped at Prettier because 30 untouched baseline files were reported; no full-check pass is claimed for that local run.

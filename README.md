@@ -4,7 +4,7 @@
 
 This template starts with a working, deliberately neutral storefront. In this repository, **BRAND-001 is complete and merged**: the MASSIV shirt storefront, paired hero previews, original wordmark, and live style guide are recorded in [PR #2](https://github.com/DecearingApple/is117-brand-studio-project/pull/2). See [SPEC.md](SPEC.md) for the agreed decisions and checks, and [LEARNING.md](LEARNING.md) for the reviewed short evidence record.
 
-GitHub Actions checks passed for BRAND-001. GitHub Pages publishing was skipped; the site has not been deployed. The optional BRAND-002 story page remains a separate next step.
+GitHub Pages is now live: visit the [MASSIV storefront](https://decearingapple.github.io/is117-brand-studio-project/) or the [T-shirt Research page](https://decearingapple.github.io/is117-brand-studio-project/research.html). Research PR [#5](https://github.com/DecearingApple/is117-brand-studio-project/pull/5) is merged. The separate classmate GitHub peer-review issues for Review 1 are still outstanding; see [Issue #4](https://github.com/DecearingApple/is117-brand-studio-project/issues/4). The optional BRAND-002 story page remains a separate next step.
 
 **A short record, visible to you:** your AI coach updates [LEARNING.md](LEARNING.md) with brief task-related explanations, observations and help received. It is AI-drafted, not a full transcript, and may be public with your repository. Review it and correct or remove excerpts before they are committed or pushed. Your instructor uses it alongside the project with this [simple three-part rubric](docs/assessment.md); the AI does not assign your grade.
 
@@ -61,7 +61,7 @@ You work at your own pace. There is no required class demonstration, quiz, separ
 | `public/index.html`                    | MASSIV storefront; BRAND-001 is complete and merged                                                        |
 | `public/styleguide.html`               | Live identity board using the storefront's shared styles and assets                                        |
 | `public/studio.html`                   | Short studio overview, also [available online](https://kaw393939.github.io/is117-brand-studio/studio.html) |
-| `public/research.html`                 | Draft T-shirt research page; source notes and audience hypotheses, not yet published                       |
+| `public/research.html`                 | Published T-shirt Research page; peer-review issue work remains open                                       |
 | [SPEC.md](SPEC.md)                     | The concise record of your chosen decisions and evidence                                                   |
 | [AGENTS.md](AGENTS.md)                 | Instructions for your AI coach                                                                             |
 | [LEARNING.md](LEARNING.md)             | Brief AI-drafted conversation evidence for you to review; no full transcript or automatic grade            |
