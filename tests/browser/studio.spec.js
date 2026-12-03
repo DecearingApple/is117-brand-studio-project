@@ -109,7 +109,49 @@ test("direction previews keep content constant and visual treatments distinct", 
   expect(shirtBackgroundAlpha).toBe(0);
 });
 
-for (const route of ["/", "/styleguide.html", "/studio.html"]) {
+test("research page compares three dated apparel sources and audience hypotheses", async ({
+  page,
+}) => {
+  await page.goto("/research.html");
+  await expect(
+    page.getByRole("heading", { name: "One primary, one alternative." }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Outdoor summer plans" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Value for everyday wear" }),
+  ).toBeVisible();
+  await expect(page.locator("time[datetime='2026-11-30']")).toHaveCount(3);
+  await expect(
+    page.getByRole("link", { name: "Women’s Crew Neck T-Shirt" }),
+  ).toHaveAttribute(
+    "href",
+    "https://www.uniqlo.com/us/en/products/E424873-000/00?colorDisplayCode=74&sizeDisplayCode=003",
+  );
+  await expect(
+    page.getByRole("link", { name: "EveryWear Crew-Neck Graphic T-Shirt" }),
+  ).toHaveAttribute(
+    "href",
+    "https://oldnavy.gap.com/browse/product.do?pid=916025062&vid=1&pcid=1185233&cid=1185233&nav=meganav%3AWomen%3A%3A",
+  );
+  await expect(
+    page.getByRole("link", { name: "Essential T-Shirt" }),
+  ).toHaveAttribute(
+    "href",
+    "https://www.levi.com/US/en_US/clothing/men/shirts/essential-t-shirt/p/005GZ0001",
+  );
+  await expect(
+    page.getByText("A short-sleeve tee avoids an extra layer on a hot day."),
+  ).toBeVisible();
+});
+
+for (const route of [
+  "/",
+  "/styleguide.html",
+  "/studio.html",
+  "/research.html",
+]) {
   test(`page integrity and automated accessibility: ${route}`, async ({
     page,
   }) => {
