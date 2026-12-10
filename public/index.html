@@ -57,16 +57,36 @@
     <nav class="version-switcher wrap" aria-label="Compare storefront versions">
       <p class="eyebrow">Compare the same shirt in two ways</p>
       <a href="index.html?version=summer" data-version-choice="summer"
-        >A / Outdoor-summer first</a
+        >A / Outdoor story + quick details</a
       >
       <a href="index.html?version=everyday" data-version-choice="everyday"
         >B / Price-and-size first</a
       >
       <p id="version-description" class="version-description">
-        Version A leads with the outdoor-summer story, then the price and size
-        choices.
+        Version A keeps its outdoor-summer storytelling while showing the
+        fictional price and demo sizes at a glance.
       </p>
     </nav>
+
+    <aside
+      id="quick-product-facts"
+      class="quick-product-facts wrap"
+      aria-labelledby="quick-product-facts-title"
+      hidden
+    >
+      <p id="quick-product-facts-title" class="eyebrow">
+        A quick price and size check
+      </p>
+      <p class="quick-facts-price">
+        <strong>$28</strong>
+        <span>USD · fictional demo price</span>
+      </p>
+      <p class="quick-facts-sizes">
+        <strong>Sizes in this demo:</strong> S, M, L, and XL.
+        <span>Stock is not tracked.</span>
+      </p>
+      <a href="#product-form">Choose a size</a>
+    </aside>
 
     <main id="main">
       <section class="product-section wrap" aria-labelledby="product-title">

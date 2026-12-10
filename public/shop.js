@@ -48,9 +48,9 @@
 
   const versionDetails = {
     summer: {
-      title: "MASSIV shirt — outdoor-summer story-first",
+      title: "MASSIV shirt — outdoor-summer with quick details",
       description:
-        "Version A leads with outdoor summer use and the brand story before price and size options.",
+        "Version A keeps its outdoor-summer story while showing the fictional $28 price and demo sizes at a glance.",
       context: "Summer basics / plain and ready",
       announcement:
         "A plain tee for park breaks, summer errands, and easy days outside.",
@@ -74,6 +74,7 @@
   };
 
   const detail = versionDetails[version];
+  document.querySelector("#quick-product-facts").hidden = version !== "summer";
   document.body.dataset.storeVersion = version;
   document.title = detail.title;
   document.querySelector("#version-description").textContent =

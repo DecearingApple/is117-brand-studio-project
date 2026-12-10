@@ -50,6 +50,7 @@ test("Version B leads with purchase details and keeps the product story availabl
   await expect(page.locator("#product-description")).toContainText(
     "Demo sizes S, M, L, and XL",
   );
+  await expect(page.locator("#quick-product-facts")).toBeHidden();
 
   const sectionOrder = await page
     .locator(".product-information")
@@ -113,12 +114,24 @@ test("checkout validates choices and saves the correct order through reload", as
   await expect(page.locator("#bag-count")).toHaveText("0");
 });
 
-test("Version A leads with the outdoor-summer story", async ({ page }) => {
+test("Version A shows price and demo sizes at a glance while retaining its outdoor story", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/?version=summer");
-  await expect(page).toHaveTitle("MASSIV shirt — outdoor-summer story-first");
+  await expect(page).toHaveTitle(
+    "MASSIV shirt — outdoor-summer with quick details",
+  );
   await expect(
-    page.getByRole("link", { name: "A / Outdoor-summer first" }),
+    page.getByRole("link", { name: "A / Outdoor story + quick details" }),
   ).toHaveAttribute("aria-current", "page");
+  const quickFacts = page.locator("#quick-product-facts");
+  await expect(quickFacts).toContainText("$28");
+  await expect(quickFacts).toContainText("Sizes in this demo: S, M, L, and XL");
+  await expect(quickFacts).toBeInViewport();
+  await expect(page.locator("#product-description")).toContainText(
+    "summer plans",
+  );
 
   const sectionOrder = await page
     .locator(".product-information")
@@ -128,6 +141,32 @@ test("Version A leads with the outdoor-summer story", async ({ page }) => {
   expect(sectionOrder.indexOf("product-story")).toBeLessThan(
     sectionOrder.indexOf("purchase-panel"),
   );
+});
+
+test("Version A saves the fake pickup reference and total through reload", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/?version=summer");
+  await page.getByRole("radio", { name: "M", exact: true }).check();
+  await page
+    .getByRole("button", { name: "Add to demo bag", exact: true })
+    .click();
+  await page.getByRole("radio", { name: "Pickup simulation" }).check();
+  await page
+    .getByRole("checkbox", {
+      name: "I understand this is a fictional demo order.",
+    })
+    .check();
+  await page.getByRole("button", { name: "Place demo order" }).click();
+
+  const reference = await page.locator("#order-reference").textContent();
+  expect(reference).toMatch(/^MSV-[A-F0-9]{8}$/);
+  await expect(page.locator("#order-total")).toHaveText("$28.00");
+
+  await page.reload();
+  await expect(page.locator("#order-history-list")).toContainText(reference);
+  await expect(page.locator("#order-history-list")).toContainText("$28.00");
 });
 
 test("keyboard: the skip link reaches main and the size controls work without a mouse", async ({

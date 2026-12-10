@@ -1562,3 +1562,45 @@ legend {
     gap: 1rem;
   }
 }
+
+.quick-product-facts {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.2rem;
+  margin-block: 0.8rem 1rem;
+  padding: 0.85rem 1.2rem;
+  border: 1px solid var(--color-line);
+  background: var(--color-soft);
+}
+
+.quick-product-facts[hidden] {
+  display: none;
+}
+
+.quick-product-facts .quick-facts-price,
+.quick-product-facts .quick-facts-sizes {
+  margin: 0;
+  font-size: 0.78rem;
+}
+
+.quick-product-facts .eyebrow {
+  flex-basis: 100%;
+}
+
+.quick-product-facts .quick-facts-price strong {
+  margin-right: 0.3rem;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+}
+
+.quick-product-facts p.quick-facts-sizes span {
+  color: var(--color-muted);
+}
+
+.quick-product-facts a {
+  margin-left: auto;
+  color: var(--color-ink);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
