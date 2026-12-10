@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="MASSIV shirt is a straightforward white tee for summer days, presented with a bold postmodernist palette and a simple demo bag."
+      content="MASSIV shirt is a straightforward white tee for summer days, with two storefront layouts and a fictional, browser-local demo checkout."
     />
     <title>MASSIV shirt — summer essentials</title>
     <link rel="icon" href="data:," />
@@ -15,10 +15,13 @@
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <aside class="starter-notice" aria-label="Brand announcement">
-      <span
-        ><strong>MASSIV shirt.</strong> A plain tee for park breaks, summer
-        errands, and easy days outside.</span
-      >
+      <span>
+        <strong>MASSIV shirt.</strong>
+        <span id="announcement-copy"
+          >A plain tee for park breaks, summer errands, and easy days
+          outside.</span
+        >
+      </span>
       <a href="studio.html"
         >Enter the studio <span aria-hidden="true">↗</span></a
       >
@@ -37,6 +40,10 @@
       /></a>
       <nav class="main-nav" aria-label="Main navigation">
         <a class="nav-link" href="index.html" aria-current="page">Shop</a>
+        <a class="nav-link" href="research.html">Research</a>
+        <a class="nav-link" href="#order-history" aria-label="Order history"
+          >History</a
+        >
         <a class="nav-link" href="styleguide.html">Style guide</a>
         <a class="nav-link" href="studio.html"
           >Studio <span aria-hidden="true">↗</span></a
@@ -46,6 +53,20 @@
         >Demo bag <span id="bag-count" class="bag-count">0</span></a
       >
     </header>
+
+    <nav class="version-switcher wrap" aria-label="Compare storefront versions">
+      <p class="eyebrow">Compare the same shirt in two ways</p>
+      <a href="index.html?version=summer" data-version-choice="summer"
+        >A / Outdoor-summer first</a
+      >
+      <a href="index.html?version=everyday" data-version-choice="everyday"
+        >B / Price-and-size first</a
+      >
+      <p id="version-description" class="version-description">
+        Version A leads with the outdoor-summer story, then the price and size
+        choices.
+      </p>
+    </nav>
 
     <main id="main">
       <section class="product-section wrap" aria-labelledby="product-title">
@@ -62,93 +83,103 @@
             fetchpriority="high"
           />
           <div class="image-caption">
-            <span>One shirt. Ready for the warmest plan.</span
+            <span id="image-caption-copy"
+              >One shirt. Ready for the warmest plan.</span
             ><span aria-hidden="true">↙</span>
           </div>
         </div>
         <div class="product-information">
-          <p class="eyebrow">
-            <span class="status-dot" aria-hidden="true"></span> Summer basics /
-            plain and ready
+          <p id="product-eyebrow" class="eyebrow">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="product-context">Summer basics / plain and ready</span>
           </p>
           <h1 id="product-title">MASSIV<br />shirt.</h1>
-          <p class="product-intro">
-            A straightforward tee for warm days and easy plans.
-          </p>
-          <p class="muted product-description">
-            Purposefully simple. A plain, short-sleeved tee for summer plans,
-            from a quick park walk to a casual meet-up with friends.
-          </p>
-          <p class="product-intro">
-            Planning a picnic with friends? A plain tee can be part of the plan.
-          </p>
-          <div class="feature-pills">
-            <span>Plain white</span>
-            <span>Short sleeve</span>
-            <span>Summer plans</span>
+          <div id="product-story" class="product-story">
+            <p id="product-intro" class="product-intro">
+              A straightforward tee for warm days and easy plans.
+            </p>
+            <p id="product-description" class="muted product-description">
+              Purposefully simple. A plain, short-sleeved tee for summer plans,
+              from a quick park walk to a casual meet-up with friends.
+            </p>
+            <p class="product-intro">
+              Planning a picnic with friends? A plain tee can be part of the
+              plan.
+            </p>
+            <div class="feature-pills">
+              <span>Plain white</span>
+              <span>Short sleeve</span>
+              <span>Summer plans</span>
+            </div>
+            <p class="muted product-description">
+              <strong>Style note:</strong> For a winter layer, a white tee
+              contrasts clearly with a black jacket.
+            </p>
           </div>
-          <p class="muted product-description">
-            <strong>Style note:</strong> For a winter layer, a white tee
-            contrasts clearly with a black jacket.
-          </p>
-          <div class="price-row">
-            <p class="price">$28 <span>USD</span></p>
-            <span class="micro-label">Fictional demo price</span>
-          </div>
-          <form id="product-form" class="product-form" novalidate>
-            <fieldset aria-describedby="size-help size-error">
-              <legend>Choose a size</legend>
-              <p id="size-help" class="field-help">
-                Demo sizes: S, M, L, and XL.
-              </p>
-              <div class="size-options">
-                <label class="size-option"
-                  ><input type="radio" name="size" value="S" /><span
-                    >S</span
-                  ></label
-                >
-                <label class="size-option"
-                  ><input type="radio" name="size" value="M" /><span
-                    >M</span
-                  ></label
-                >
-                <label class="size-option"
-                  ><input type="radio" name="size" value="L" /><span
-                    >L</span
-                  ></label
-                >
-                <label class="size-option"
-                  ><input type="radio" name="size" value="XL" /><span
-                    >XL</span
-                  ></label
-                >
+          <div id="purchase-panel" class="purchase-panel">
+            <div class="price-row">
+              <p class="price">$28 <span>USD</span></p>
+              <span class="micro-label">Fictional demo price</span>
+            </div>
+            <form id="product-form" class="product-form" novalidate>
+              <fieldset aria-describedby="size-help size-error">
+                <legend>Choose a size</legend>
+                <p id="size-help" class="field-help">
+                  Demo sizes: S, M, L, and XL.
+                </p>
+                <div class="size-options">
+                  <label class="size-option"
+                    ><input type="radio" name="size" value="S" /><span
+                      >S</span
+                    ></label
+                  >
+                  <label class="size-option"
+                    ><input type="radio" name="size" value="M" /><span
+                      >M</span
+                    ></label
+                  >
+                  <label class="size-option"
+                    ><input type="radio" name="size" value="L" /><span
+                      >L</span
+                    ></label
+                  >
+                  <label class="size-option"
+                    ><input type="radio" name="size" value="XL" /><span
+                      >XL</span
+                    ></label
+                  >
+                </div>
+                <p id="size-error" class="field-error" role="alert" hidden>
+                  Choose a size before adding the shirt to your demo bag.
+                </p>
+              </fieldset>
+              <button class="button button-primary add-button" type="submit">
+                Add to demo bag <span aria-hidden="true">↗</span>
+              </button>
+            </form>
+            <p class="demo-disclaimer">
+              Fictional product and price. No payment, address, or personal
+              details are collected.
+            </p>
+            <dl class="product-facts">
+              <div>
+                <dt>Color</dt>
+                <dd>White</dd>
               </div>
-              <p id="size-error" class="field-error" role="alert" hidden>
-                Choose a size before adding the shirt to your demo bag.
-              </p>
-            </fieldset>
-            <button class="button button-primary add-button" type="submit">
-              Add to demo bag <span aria-hidden="true">↗</span>
-            </button>
-          </form>
-          <p class="demo-disclaimer">
-            A classroom interaction, using fictional product data. No order,
-            payment, or personal information is collected.
-          </p>
-          <dl class="product-facts">
-            <div>
-              <dt>Color</dt>
-              <dd>White</dd>
-            </div>
-            <div>
-              <dt>Brand identity</dt>
-              <dd>MASSIV</dd>
-            </div>
-            <div>
-              <dt>Product claims</dt>
-              <dd>No performance claims supplied.</dd>
-            </div>
-          </dl>
+              <div>
+                <dt>Sleeve</dt>
+                <dd>Short sleeve</dd>
+              </div>
+              <div>
+                <dt>Demo sizes</dt>
+                <dd>S, M, L, and XL</dd>
+              </div>
+              <div>
+                <dt>Product details</dt>
+                <dd>No fit, material, or performance claims supplied.</dd>
+              </div>
+            </dl>
+          </div>
         </div>
       </section>
 
@@ -172,13 +203,150 @@
             Your demo bag is empty. Choose a size to try it.
           </p>
           <ul id="bag-items" class="bag-items"></ul>
+          <p class="bag-total">
+            Demo order total <strong id="cart-total">$0.00</strong>
+          </p>
           <button id="clear-bag" class="text-button" type="button" disabled>
             Empty demo bag
           </button>
           <p class="field-help">
-            The bag resets when this page reloads. There is no checkout.
+            The bag resets when this page reloads. Completed demo orders are
+            saved separately in this browser.
           </p>
         </div>
+      </section>
+
+      <section
+        id="checkout"
+        class="checkout-section wrap"
+        aria-labelledby="checkout-title"
+      >
+        <div class="section-heading">
+          <p class="eyebrow">Fictional checkout / no payment</p>
+          <h2 id="checkout-title">Finish a demo order.</h2>
+          <p>
+            Choose a simulated fulfillment option and confirm that this is a
+            demo. No name, address, email, or payment information is requested.
+          </p>
+        </div>
+        <div class="checkout-details">
+          <p class="field-help">
+            Each fictional shirt is $28. The total is quantity times $28; no
+            tax, delivery charge, or payment is calculated.
+          </p>
+          <form id="checkout-form" novalidate>
+            <fieldset
+              id="fulfillment-options"
+              aria-describedby="fulfillment-help checkout-error"
+            >
+              <legend>Required: choose a demo scenario</legend>
+              <p id="fulfillment-help" class="field-help">
+                This selection is only for the prototype. Nothing is picked up
+                or delivered.
+              </p>
+              <label class="checkout-option">
+                <input
+                  type="radio"
+                  name="fulfillment"
+                  value="pickup"
+                  required
+                />
+                <span>Pickup simulation</span>
+              </label>
+              <label class="checkout-option">
+                <input
+                  type="radio"
+                  name="fulfillment"
+                  value="delivery"
+                  required
+                />
+                <span>Delivery simulation (no address requested)</span>
+              </label>
+            </fieldset>
+            <label class="demo-confirmation">
+              <input id="demo-confirmation" type="checkbox" required />
+              <span>I understand this is a fictional demo order.</span>
+            </label>
+            <p id="checkout-error" class="field-error" role="alert" hidden>
+              Add an item and complete the required demo choices.
+            </p>
+            <button
+              id="place-order"
+              class="button button-primary"
+              type="submit"
+              disabled
+            >
+              Place demo order
+            </button>
+          </form>
+          <p
+            id="checkout-status"
+            class="bag-message"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+          ></p>
+          <div
+            id="order-confirmation"
+            class="order-confirmation"
+            role="status"
+            aria-labelledby="confirmation-title"
+            tabindex="-1"
+            hidden
+          >
+            <h3 id="confirmation-title">Demo order saved</h3>
+            <p>Reference: <strong id="order-reference"></strong></p>
+            <p>Total: <strong id="order-total"></strong></p>
+            <p>No order was sent, paid for, or fulfilled.</p>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="order-history"
+        class="history-section wrap"
+        aria-labelledby="history-title"
+      >
+        <div>
+          <p class="eyebrow">This browser only</p>
+          <h2 id="history-title">Demo order history.</h2>
+          <p class="field-help">
+            Fake order references and totals stay in this browser's
+            localStorage. They are not sent to a server.
+          </p>
+        </div>
+        <div class="history-details">
+          <p id="history-status" class="bag-message" role="status"></p>
+          <ol id="order-history-list" class="order-history-list"></ol>
+          <button id="clear-history" class="text-button" type="button" disabled>
+            Clear saved demo history
+          </button>
+        </div>
+      </section>
+
+      <section
+        id="business-help"
+        class="business-help-section wrap"
+        aria-labelledby="business-help-title"
+      >
+        <p class="eyebrow">Fictional business information</p>
+        <h2 id="business-help-title">Questions before you choose?</h2>
+        <dl class="business-help-list">
+          <div>
+            <dt>Contact</dt>
+            <dd>
+              <a href="mailto:hello@massiv.example">hello@massiv.example</a>
+            </dd>
+          </div>
+          <div>
+            <dt>Delivery</dt>
+            <dd>No real orders are delivered; the demo collects no address.</dd>
+          </div>
+          <div>
+            <dt>Returns</dt>
+            <dd>No sale occurs, so the prototype does not accept returns.</dd>
+          </div>
+        </dl>
       </section>
 
       <section class="starter-next wrap" aria-labelledby="next-title">
@@ -202,9 +370,8 @@
         MASSIV shirt <span class="footer-separator"> / </span> summer basics
       </p>
       <p class="footer-tagline">Fictional product. Real design decisions.</p>
-      <a href="https://github.com/kaw393939/is117-brand-studio#readme"
-        >Project README <span aria-hidden="true">↗</span></a
-      >
+      <a href="research.html">Sources and audience assumptions</a>
+      <a href="#business-help">Contact, delivery, and returns</a>
     </footer>
   </body>
 </html>
