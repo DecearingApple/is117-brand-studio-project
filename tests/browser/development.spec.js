@@ -51,10 +51,10 @@ test("development refreshes saved HTML, CSS, JavaScript and assets; plain previe
     await expect(page.locator("#bag-count")).toHaveText("1");
 
     await save("index.html", (html) =>
-      html.replace("001 / Summer essential", "001 / Saved HTML"),
+      html.replace("MASSIV / T-SHIRT", "MASSIV / Saved HTML"),
     );
     await expect(page.locator(".visual-label span").first()).toHaveText(
-      "001 / Saved HTML",
+      "MASSIV / Saved HTML",
     );
     await expect(page.locator("#bag-count")).toHaveText("0");
 
@@ -95,7 +95,7 @@ test("development refreshes saved HTML, CSS, JavaScript and assets; plain previe
     );
     await plain.reload();
     await expect(plain.locator(".visual-label span").first()).toHaveText(
-      "001 / Saved HTML",
+      originalVisualLabel.replace("T-SHIRT", "Saved HTML"),
     );
   } finally {
     await Promise.all([page.close(), plain.close()]);

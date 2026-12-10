@@ -41,6 +41,12 @@ test("Version B leads with purchase details and keeps the product story availabl
 }) => {
   await page.goto("/?version=everyday");
   await expect(page).toHaveTitle("MASSIV shirt — everyday product-first");
+  await expect(page.locator(".product-color")).toContainText("White");
+  const imageBounds = await page.locator(".product-visual").boundingBox();
+  const detailBounds = await page.locator(".product-information").boundingBox();
+  expect(imageBounds).not.toBeNull();
+  expect(detailBounds).not.toBeNull();
+  expect(imageBounds.x + imageBounds.width).toBeLessThan(detailBounds.x);
   await expect(
     page.getByRole("link", { name: "B / Price-and-size first" }),
   ).toHaveAttribute("aria-current", "page");
