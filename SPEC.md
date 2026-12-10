@@ -7,9 +7,9 @@ This is the durable agreement between the learner and agent. Keep it concise and
 ## Current stage
 
 - Stage: BRAND-001 kept; PR #2 merged into `main` on 2026-11-30.
-- Current feature: `BRAND-001` — first branded storefront and live style guide.
-- Status: Storefront, guide, and paired annotated previews are implemented; the learner-approved change is merged. Pages is now enabled and the site is live at [the MASSIV storefront](https://decearingapple.github.io/is117-brand-studio-project/). The separate T-shirt Research page is recorded below.
-- Next small decision: BRAND-002, a compact story page, remains an optional later feature.
+- Current feature: `STORE-001` — two responsive storefront layouts and a safe demo checkout; see the section below.
+- Status: BRAND-001 and the T-shirt Research page are published at [the MASSIV storefront](https://decearingapple.github.io/is117-brand-studio-project/) and [the Research page](https://decearingapple.github.io/is117-brand-studio-project/research.html). STORE-001 is committed and pushed on its feature branch; PR #8 is open for review.
+- Next small decision: have a classmate try both layouts, make and retest a meaningful feedback-driven change, then decide which version to keep. BRAND-002 remains an optional later feature.
 
 ## Product boundary
 
