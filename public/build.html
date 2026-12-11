@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="MASSIV shirt's storefront comparison and demo-order checks."
+    />
+    <title>T-shirt Build A/B — MASSIV shirt</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="research.css" />
+  </head>
+  <body class="research-page">
+    <a class="skip-link" href="#main">Skip to build record</a>
+    <header class="site-header wrap">
+      <a
+        class="brand-link"
+        href="index.html"
+        aria-label="MASSIV storefront home"
+      >
+        <img
+          class="wordmark"
+          src="assets/wordmark.svg"
+          alt="MASSIV shirt wordmark"
+          width="175"
+          height="26"
+        />
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html">Shop</a>
+        <a class="nav-link" href="plan.html">Plan</a>
+        <a class="nav-link" href="build.html" aria-current="page">Build A/B</a>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="page-hero wrap research-hero">
+        <p class="eyebrow">MASSIV shirt / Build A/B</p>
+        <h1>One shirt.<br />Two storefronts.</h1>
+        <div class="hero-summary">
+          <p>
+            Both published previews use the same fictional shirt, price, sizes,
+            and demo checkout. Their presentation order is different.
+          </p>
+        </div>
+      </section>
+
+      <section class="guide-section wrap" aria-labelledby="versions">
+        <div class="section-heading">
+          <span class="section-number">01 / Compare</span>
+          <h2 id="versions">Both live versions.</h2>
+        </div>
+        <div class="guide-content research-card">
+          <p>
+            <a href="index.html?version=summer">Version A: outdoor story</a>
+            keeps the summer story while showing the price and sizes at a
+            glance.
+            <a href="index.html?version=everyday">Version B: details first</a>
+            leads with the purchase details. Both use a fictional $28 price and
+            demo sizes S, M, L, and XL.
+          </p>
+          <p>
+            These are the isolated GitHub Pages review previews; the
+            <a
+              href="https://decearingapple.github.io/is117-brand-studio-project/"
+              >main storefront</a
+            >
+            is still the earlier Brand Studio version without checkout.
+          </p>
+          <p>
+            <strong>Launch choice:</strong> Not chosen yet. I will compare the
+            classmate's same-task observations before selecting a version and
+            explaining why; the previews are not evidence of shopper preference
+            on their own.
+          </p>
+        </div>
+      </section>
+
+      <section class="guide-section wrap" aria-labelledby="checks">
+        <div class="section-heading">
+          <span class="section-number">02 / Check</span>
+          <h2 id="checks">Size, quantity, and reload.</h2>
+        </div>
+        <div class="guide-content research-card">
+          <p>
+            On December 11, 2026, an AI assistant tested both published versions
+            in a browser at a 375 CSS pixel viewport. In each version, adding
+            without a size displayed an error and kept the bag empty. Selecting
+            size M and increasing the quantity to two showed two shirts and a
+            $56.00 total. Checkout also rejected a missing fulfillment choice
+            and a missing demo confirmation.
+          </p>
+          <p>
+            The assistant placed a fake pickup order in each version, copied the
+            reference and total, and reloaded the page in the same browser. Each
+            reference and its $56.00 total appeared in order history:
+          </p>
+          <ul>
+            <li>
+              Version A: <strong>MSV-5868100A</strong> ·
+              <strong>$56.00</strong> · M × 2.
+            </li>
+            <li>
+              Version B: <strong>MSV-D40B9FE0</strong> ·
+              <strong>$56.00</strong> · M × 2.
+            </li>
+          </ul>
+          <p>
+            The orders are fake and saved only in the browser used for the
+            check. Another browser or device has its own history. No payment,
+            address, name, or email was entered. These checks are not a
+            classmate usability test.
+          </p>
+        </div>
+      </section>
+
+      <section class="guide-section wrap" aria-labelledby="review">
+        <div class="section-heading">
+          <span class="section-number">03 / Review</span>
+          <h2 id="review">A shopper's turn.</h2>
+        </div>
+        <div class="guide-content research-card">
+          <p>
+            A classmate previously suggested making Version A's price and sizes
+            visible without removing its outdoor story. The quick-facts strip
+            implements that suggestion. A classmate also explained the demo
+            checkout story during planning, but that explanation was not a
+            hands-on A/B test.
+          </p>
+          <p>
+            <strong>Still needed:</strong> Ask a classmate to try the same
+            fictional purchase in both versions without coaching. Record where
+            they hesitate, their comparison, and their retest of the Version A
+            change. Then choose which version to launch and explain the choice.
+          </p>
+          <p>
+            <strong>Review request, ready to send:</strong> Please try buying
+            one size M shirt in both linked versions without help. Use the demo
+            only; enter no real personal or payment information. What was
+            confusing or made you pause, and which version would you choose and
+            why?
+          </p>
+          <p>
+            The request is prepared, not yet reported as sent or completed. If
+            waiting on a reviewer, record the request and contact Professor
+            Williams as the assignment directs.
+          </p>
+        </div>
+      </section>
+
+      <section class="guide-section wrap" aria-labelledby="source">
+        <div class="section-heading">
+          <span class="section-number">04 / Source</span>
+          <h2 id="source">Code and setup.</h2>
+        </div>
+        <div class="guide-content research-card">
+          <p>
+            The
+            <a
+              href="https://github.com/DecearingApple/is117-brand-studio-project"
+              >repository</a
+            >
+            contains the store. Its
+            <a
+              href="https://github.com/DecearingApple/is117-brand-studio-project/tree/feature/store-001-demo-checkout"
+              >feature branch</a
+            >
+            contains the two demo-checkout versions; see
+            <a
+              href="https://github.com/DecearingApple/is117-brand-studio-project/issues/7"
+              >Issue #7</a
+            >
+            and
+            <a
+              href="https://github.com/DecearingApple/is117-brand-studio-project/pull/8"
+              >PR #8</a
+            >. The README describes setup: install dependencies with
+            <code>npm ci</code>, then start the site with
+            <code>npm run dev</code>.
+          </p>
+          <p>
+            See the <a href="plan.html">plan</a> and
+            <a href="research.html">research</a> for the stories, brand choices,
+            sources, and earlier peer feedback.
+          </p>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer wrap">
+      <p>MASSIV shirt / Build A/B</p>
+      <a href="plan.html">Project plan</a>
+    </footer>
+  </body>
+</html>
