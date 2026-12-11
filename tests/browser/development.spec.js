@@ -40,7 +40,10 @@ test("development refreshes saved HTML, CSS, JavaScript and assets; plain previe
     await page.goto(`http://127.0.0.1:${development.address().port}`);
     await initialConnection;
     await plain.goto(`http://127.0.0.1:${preview.address().port}`);
-    const originalTitle = await plain.title();
+    const originalVisualLabel = await plain
+      .locator(".visual-label span")
+      .first()
+      .textContent();
     await page.locator('input[name="size"][value="M"]').check();
     await page
       .getByRole("button", { name: "Add to demo bag", exact: true })
@@ -48,9 +51,11 @@ test("development refreshes saved HTML, CSS, JavaScript and assets; plain previe
     await expect(page.locator("#bag-count")).toHaveText("1");
 
     await save("index.html", (html) =>
-      html.replace("</title>", " — saved HTML</title>"),
+      html.replace("MASSIV / T-SHIRT", "MASSIV / Saved HTML"),
     );
-    await expect(page).toHaveTitle(`${originalTitle} — saved HTML`);
+    await expect(page.locator(".visual-label span").first()).toHaveText(
+      "MASSIV / Saved HTML",
+    );
     await expect(page.locator("#bag-count")).toHaveText("0");
 
     await save(
@@ -82,12 +87,16 @@ test("development refreshes saved HTML, CSS, JavaScript and assets; plain previe
       page.locator('img[src="assets/white-shirt.svg"]'),
     ).toHaveJSProperty("naturalWidth", 123);
 
-    await expect(plain).toHaveTitle(originalTitle);
+    await expect(plain.locator(".visual-label span").first()).toHaveText(
+      originalVisualLabel,
+    );
     await expect(plain.locator('script[src="/__dev/reload.js"]')).toHaveCount(
       0,
     );
     await plain.reload();
-    await expect(plain).toHaveTitle(`${originalTitle} — saved HTML`);
+    await expect(plain.locator(".visual-label span").first()).toHaveText(
+      originalVisualLabel.replace("T-SHIRT", "Saved HTML"),
+    );
   } finally {
     await Promise.all([page.close(), plain.close()]);
     await Promise.all([

@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="MASSIV shirt's shopper, design decisions, stories, and checks."
+    />
+    <title>T-shirt plan — MASSIV shirt</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="research.css" />
+  </head>
+  <body class="research-page">
+    <a class="skip-link" href="#main">Skip to plan</a>
+    <header class="site-header wrap">
+      <a
+        class="brand-link"
+        href="index.html"
+        aria-label="MASSIV storefront home"
+      >
+        <img
+          class="wordmark"
+          src="assets/wordmark.svg"
+          alt="MASSIV shirt wordmark"
+          width="175"
+          height="26"
+        />
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html">Shop</a>
+        <a class="nav-link" href="research.html">Research</a>
+        <a class="nav-link" href="plan.html" aria-current="page">Plan</a>
+        <a class="nav-link" href="build.html">Build A/B</a>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="page-hero wrap research-hero">
+        <p class="eyebrow">MASSIV shirt / project plan</p>
+        <h1>One shirt.<br />A testable plan.</h1>
+        <div class="hero-summary">
+          <p>
+            Plan a fictional storefront for an outdoor-summer shopper, then
+            compare two presentations and test a safe demo order.
+          </p>
+        </div>
+      </section>
+
+      <section class="guide-section wrap" aria-labelledby="direction">
+        <div class="section-heading">
+          <span class="section-number">01 / Direction</span>
+          <h2 id="direction">Who and why.</h2>
+        </div>
+        <div class="guide-content research-card">
+          <p>
+            <strong>Shopper:</strong> Someone considering a plain short-sleeve
+            shirt for outdoor summer plans. This is an audience hypothesis, not
+            a measured customer preference.
+          </p>
+          <p>
+            <strong>Promise and look:</strong> “A straightforward tee for summer
+            days.” The Everyperson brand uses a plain, inclusive voice and a
+            postmodernist look with sunshine yellow, cobalt, coral, and
+            expressive serif type. I chose the more vibrant direction because
+            the modernist comparison felt too plain; a lively, approachable
+            impression is my aim, not a proven shopper response.
+          </p>
+          <p>
+            <strong>Honest persuasion:</strong> A winter-layer styling note
+            gives useful advice before asking for a purchase (reciprocity). An
+            invitation to imagine a picnic connects the shirt with a shared
+            activity (unity) without claiming that other customers bought it.
+            Neither makes a product-performance claim.
+          </p>
+          <p>
+            See the dated
+            <a href="research.html">research and original sources</a>, the
+            <a href="styleguide.html">style guide</a>, and the
+            <a
+              href="https://github.com/DecearingApple/is117-brand-studio-project/blob/feature/store-001-demo-checkout/SPEC.md"
+              >brand decisions and checks</a
+            >.
+          </p>
+        </div>
+      </section>
+
+      <section class="guide-section wrap" aria-labelledby="designs">
+        <div class="section-heading">
+          <span class="section-number">02 / Compare</span>
+          <h2 id="designs">Two paths, one shirt.</h2>
+        </div>
+        <div class="guide-content research-card">
+          <p>
+            <a href="index.html?version=summer&amp;rev=20261211">Version A</a>
+            leads with the outdoor-summer story while showing price and sizes at
+            a glance.
+            <a href="index.html?version=everyday&amp;rev=20261211">Version B</a>
+            puts the full purchase details before the image and story. Both use
+            the same fictional $28 shirt and sizes. A may engage a shopper
+            through context; B may make essentials easier to scan. These are
+            hypotheses, not test results.
+          </p>
+          <p>
+            I chose Version B after a classmate preferred its quick access to
+            purchase details. Their feedback also led to a clearer layout
+            distinction; a retest of that change remains pending.
+          </p>
+          <p>
+            <strong>Tools:</strong> I would use Figma to plan and compare
+            layouts. For this existing store I chose HTML, CSS, and JavaScript:
+            they build on its current code and support the demo interaction
+            without requiring a framework. A design mockup alone would not prove
+            that checkout works.
+          </p>
+        </div>
+      </section>
+
+      <section class="guide-section wrap" aria-labelledby="stories">
+        <div class="section-heading">
+          <span class="section-number">03 / Stories</span>
+          <h2 id="stories">What shoppers need.</h2>
+        </div>
+        <div class="guide-content research-card">
+          <ol>
+            <li>
+              <strong>As a shopper,</strong> I want to find the price and sizes
+              so I can decide whether to consider the shirt.
+              <strong>Check:</strong> In both versions, find $28 and sizes S, M,
+              L, and XL at phone width.
+            </li>
+            <li>
+              <strong>As a shopper,</strong> I want to choose a size and review
+              my bag so I can confirm the items and total.
+              <strong>Check:</strong> Select M, add two shirts, and confirm the
+              bag shows quantity two and $56.00; adding without a size is
+              blocked.
+            </li>
+            <li>
+              <strong>As a shopper,</strong> I want to complete a simulated
+              checkout and find my order again so I can try the whole process
+              without spending money. <strong>Check:</strong> Choose a demo
+              scenario, acknowledge the fictional order, save it, and note its
+              reference and total. Reload the published GitHub Pages site and
+              find the exact same reference and total in order history.
+            </li>
+            <li>
+              <strong>As a shopper,</strong> I want clear help information so I
+              know whether delivery or returns are real.
+              <strong>Check:</strong> Find contact, delivery, and return
+              information and confirm the page labels the business and checkout
+              as fictional.
+            </li>
+          </ol>
+          <p>
+            JavaScript saves the fake reference, total, and order details in the
+            visitor's browser using <code>localStorage</code>. After a reload,
+            JavaScript reads that browser's saved history. No server, real
+            payment, address, name, or email is needed.
+          </p>
+        </div>
+      </section>
+
+      <section class="guide-section wrap" aria-labelledby="react">
+        <div class="section-heading">
+          <span class="section-number">04 / React idea</span>
+          <h2 id="react">Changing state.</h2>
+        </div>
+        <div class="guide-content research-card">
+          <p>
+            The
+            <a href="https://www.youtube.com/watch?v=8pDqJVdNa44"
+              >React documentary</a
+            >
+            presents the history of React. One idea is that an interface changes
+            as its data changes; the early
+            <a href="https://legacy.reactjs.org/blog/2013/06/05/why-react.html"
+              >React explanation</a
+            >
+            describes building interfaces from components and updating them when
+            data changes. In MASSIV, the chosen size is changing state:
+            selecting M instead of S changes the item added to the bag. This
+            store uses ordinary JavaScript, not React; the example illustrates
+            the idea rather than claiming React is used here.
+          </p>
+        </div>
+      </section>
+
+      <section class="guide-section wrap" aria-labelledby="checks">
+        <div class="section-heading">
+          <span class="section-number">05 / Check</span>
+          <h2 id="checks">Safe and usable.</h2>
+        </div>
+        <div class="guide-content research-card">
+          <ul>
+            <li>
+              <strong>Keyboard:</strong> Tab through links, size choices, bag,
+              and checkout. Check visible focus, logical order, and keyboard
+              activation without a trap.
+            </li>
+            <li>
+              <strong>Phone:</strong> At 375 CSS pixels, check both versions for
+              readable content, usable controls, and no horizontal overflow.
+            </li>
+            <li>
+              <strong>Privacy:</strong> Use fake orders only; collect no real
+              names, contact details, addresses, or payments. Order history
+              stays in the browser and can be cleared.
+            </li>
+            <li>
+              <strong>Measure:</strong> Use a stopwatch and a task checklist to
+              record the time a first-time shopper needs to find price and size
+              and complete a fake order. This is a measurement plan, not a
+              result.
+            </li>
+          </ul>
+          <p>
+            <strong>AI review:</strong> AI helped compare the shopper, design,
+            and checkout decisions separately and implement checks. I chose the
+            audience and visual direction, revised suggestions, and checked
+            retailer claims against the dated original sources. Fictional price
+            and fulfillment options are not retailer facts.
+          </p>
+        </div>
+      </section>
+
+      <section class="guide-section wrap" aria-labelledby="peer">
+        <div class="section-heading">
+          <span class="section-number">06 / Peer feedback</span>
+          <h2 id="peer">Explain, revise, retest.</h2>
+        </div>
+        <div class="guide-content research-card">
+          <p>
+            A classmate explained that the shopper should select a size, add the
+            shirt, review the price, complete a simulated checkout, and find the
+            same reference and total after refresh. They described this as
+            checking the process without spending real money.
+          </p>
+          <p>
+            <strong>Plan revision:</strong> Story 3 now makes the saved
+            reference and exact total part of the reload check, not just
+            checkout confirmation. A prior peer suggestion also led Version A to
+            show price and sizes without removing its outdoor story.
+          </p>
+          <p>
+            This explanation is not a completed walkthrough. The classmate's
+            live test and retest of both versions, and the final A/B choice,
+            remain pending. A real purchasing system is not part of this demo.
+          </p>
+          <p>
+            <a
+              href="https://github.com/DecearingApple/is117-brand-studio-project"
+              >Project repository</a
+            >
+            ·
+            <a
+              href="https://github.com/DecearingApple/is117-brand-studio-project/issues/7"
+              >Store issue</a
+            >
+            ·
+            <a
+              href="https://github.com/DecearingApple/is117-brand-studio-project/pull/8"
+              >Store pull request</a
+            >
+          </p>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer wrap">
+      <p>MASSIV shirt / project plan</p>
+      <a href="research.html">Research and sources</a>
+    </footer>
+  </body>
+</html>

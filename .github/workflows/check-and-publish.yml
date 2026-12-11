@@ -2,7 +2,7 @@ name: Check and publish
 
 on:
   push:
-    branches: [main]
+    branches: [main, preview/store-001-review]
   pull_request:
   workflow_dispatch:
 

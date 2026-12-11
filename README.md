@@ -6,6 +6,8 @@ This template starts with a working, deliberately neutral storefront. In this re
 
 GitHub Pages is now live: visit the [MASSIV storefront](https://decearingapple.github.io/is117-brand-studio-project/) or the [T-shirt Research page](https://decearingapple.github.io/is117-brand-studio-project/research.html). Research PR [#5](https://github.com/DecearingApple/is117-brand-studio-project/pull/5) is merged. The separate classmate GitHub peer-review issues for Review 1 are still outstanding; see [Issue #4](https://github.com/DecearingApple/is117-brand-studio-project/issues/4). The optional BRAND-002 story page remains a separate next step.
 
+The final-store extension, [STORE-001](https://github.com/DecearingApple/is117-brand-studio-project/issues/7), is in progress on `feature/store-001-demo-checkout`. Version A keeps the outdoor-summer story while surfacing the fictional price and demo sizes; Version B leads with the full purchase details. Both include a local-only demo checkout. The separate review preview is live: [Version A](https://decearingapple.github.io/is117-brand-studio-project/store-001-review/?version=summer) and [Version B](https://decearingapple.github.io/is117-brand-studio-project/store-001-review/?version=everyday). A classmate compared both; the learner chose B, and a retest of the clearer version distinction is pending. [PR #8](https://github.com/DecearingApple/is117-brand-studio-project/pull/8) is open and not merged.
+
 **A short record, visible to you:** your AI coach updates [LEARNING.md](LEARNING.md) with brief task-related explanations, observations and help received. It is AI-drafted, not a full transcript, and may be public with your repository. Review it and correct or remove excerpts before they are committed or pushed. Your instructor uses it alongside the project with this [simple three-part rubric](docs/assessment.md); the AI does not assign your grade.
 
 ## Start here
@@ -33,7 +35,7 @@ GitHub Pages is now live: visit the [MASSIV storefront](https://decearingapple.g
 
 Save an HTML, CSS, JavaScript, or asset file under `public/` to refresh the local browser automatically; unsaved edits do not appear. A refresh resets the temporary demo bag. `npm start` is an alias for this same development mode. Press **Ctrl+C** in the terminal running the server to stop it. To switch to a plain preview, stop the server first, then use `npm run preview` and reopen its printed address. Refresh the browser yourself after saving. These commands serve your local files; publishing to GitHub Pages is a later step.
 
-**First success checkpoint:** you can see the neutral white T-shirt page, choose a size, and add it to the demo bag. Tell the agent what you actually see. The bag is a demonstration; it does not take payments, persist between visits, or place orders.
+**First success checkpoint:** you can see the white T-shirt page, choose a size, and add it to the demo bag. Tell the agent what you actually see. The published `main` version is still the Brand Studio milestone: its bag resets on reload, and it does not take payments or place orders. STORE-001 adds a simulated order history saved only in the visitor's browser; it collects no payment or personal details.
 
 If a command fails, paste the real error into the same chat. If the port is in use, let the agent help you stop your earlier preview or use `PORT=5175 npm run dev`, then open its printed address. You can ask for a hint, an example, or a small recommendation at any time. You do not need to know the branding vocabulary first.
 
@@ -77,7 +79,7 @@ Positive cases check intended behavior, such as adding a selected size. Negative
 
 Checks can find defects and some accessibility barriers. They do not verify that the page and guide express the same identity; compare their logo, typography, components, and voice in the browser. They cannot prove that your audience will value the brand, that a claim is true, or that every person can use the site. Your own browser observation adds evidence; it does not stand in for customer research.
 
-After `BRAND-001`, choose **one** next cycle with less guidance: perhaps a useful brand story, a fit guide with supported information, or a richer demo bag. A real checkout would be a separate project decision.
+After `BRAND-001`, an optional next cycle is the BRAND-002 brand story. STORE-001 is a separate final-store extension: both comparison layouts support a fake checkout and browser-local order history, not real payments or orders. Do not treat it as complete until its peer review, feedback change, retest, and publication are recorded.
 
 ## Publish when you keep the site
 

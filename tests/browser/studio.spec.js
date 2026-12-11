@@ -36,6 +36,162 @@ test("positive: a shopper can choose sizes, add items, and empty the demo bag", 
   await expect(page.locator("#bag-count")).toHaveText("0");
 });
 
+test("Version B leads with purchase details and keeps the product story available", async ({
+  page,
+}) => {
+  await page.goto("/?version=everyday");
+  await expect(page).toHaveTitle("MASSIV shirt — everyday product-first");
+  await expect(page.locator(".product-color")).toContainText("White");
+  const imageBounds = await page.locator(".product-visual").boundingBox();
+  const detailBounds = await page.locator(".product-information").boundingBox();
+  expect(imageBounds).not.toBeNull();
+  expect(detailBounds).not.toBeNull();
+  expect(detailBounds.x + detailBounds.width).toBeLessThan(imageBounds.x);
+  await expect(page.locator(".product-section > :first-child")).toHaveClass(
+    "product-information",
+  );
+  await expect(
+    page.getByRole("link", { name: "B / Price-and-size first" }),
+  ).toHaveAttribute("aria-current", "page");
+  await expect(page.locator("#product-description")).toContainText(
+    "Fictional demo price: $28 USD",
+  );
+  await expect(page.locator("#product-description")).toContainText(
+    "Demo sizes S, M, L, and XL",
+  );
+  await expect(page.locator("#quick-product-facts")).toBeHidden();
+
+  const sectionOrder = await page
+    .locator(".product-information")
+    .evaluate((element) =>
+      Array.from(element.children).map((child) => child.id),
+    );
+  expect(sectionOrder.indexOf("purchase-panel")).toBeLessThan(
+    sectionOrder.indexOf("product-story"),
+  );
+
+  await page.setViewportSize({ width: 375, height: 812 });
+  const mobileImage = await page.locator(".product-visual").boundingBox();
+  const mobileDetails = await page
+    .locator(".product-information")
+    .boundingBox();
+  expect(mobileImage).not.toBeNull();
+  expect(mobileDetails).not.toBeNull();
+  expect(mobileDetails.y + mobileDetails.height).toBeLessThan(mobileImage.y);
+});
+
+test("checkout validates choices and saves the correct order through reload", async ({
+  page,
+}) => {
+  await page.goto("/?version=everyday");
+  await expect(page.locator("#place-order")).toBeDisabled();
+
+  for (const size of ["M", "M", "L"]) {
+    await page.locator(`input[name="size"][value="${size}"]`).check();
+    await page
+      .getByRole("button", { name: "Add to demo bag", exact: true })
+      .click();
+  }
+  await expect(page.locator("#bag-count")).toHaveText("3");
+  await expect(page.locator("#cart-total")).toHaveText("$84.00");
+  await page.getByRole("button", { name: "Remove one size M" }).click();
+  await expect(page.locator("#bag-count")).toHaveText("2");
+  await expect(page.locator("#cart-total")).toHaveText("$56.00");
+
+  await page.getByRole("button", { name: "Place demo order" }).click();
+  await expect(page.locator("#checkout-error")).toContainText(
+    "Choose a demo pickup or delivery scenario",
+  );
+  await expect
+    .poll(() =>
+      page.evaluate(() => localStorage.getItem("massiv-demo-orders-v1")),
+    )
+    .toBeNull();
+
+  await page.locator('input[name="fulfillment"][value="pickup"]').check();
+  await page.getByRole("button", { name: "Place demo order" }).click();
+  await expect(page.locator("#checkout-error")).toContainText(
+    "Confirm that this is a fictional demo order",
+  );
+  await page.locator("#demo-confirmation").check();
+  await page.getByRole("button", { name: "Place demo order" }).click();
+
+  await expect(page.locator("#order-confirmation")).toBeVisible();
+  const reference = await page.locator("#order-reference").textContent();
+  expect(reference).toMatch(/^MSV-[A-F0-9]{8}$/);
+  await expect(page.locator("#order-total")).toHaveText("$56.00");
+  await expect(page.locator("#order-history-list")).toContainText(reference);
+  await expect(page.locator("#order-history-list")).toContainText("$56.00");
+  await expect(page.locator("#order-history-list")).toContainText(
+    "M × 1, L × 1",
+  );
+
+  await page.reload();
+  await expect(page.locator("#order-history-list")).toContainText(reference);
+  await expect(page.locator("#order-history-list")).toContainText("$56.00");
+  await expect(page.locator("#bag-count")).toHaveText("0");
+});
+
+test("Version A shows price and demo sizes at a glance while retaining its outdoor story", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/?version=summer");
+  await expect(page).toHaveTitle(
+    "MASSIV shirt — outdoor-summer with quick details",
+  );
+  await expect(
+    page.getByRole("link", { name: "A / Outdoor story + quick details" }),
+  ).toHaveAttribute("aria-current", "page");
+  const quickFacts = page.locator("#quick-product-facts");
+  await expect(quickFacts).toContainText("$28");
+  await expect(quickFacts).toContainText("Sizes in this demo: S, M, L, and XL");
+  await expect(quickFacts).toBeInViewport();
+  await expect(page.locator("#product-description")).toContainText(
+    "summer plans",
+  );
+
+  const sectionOrder = await page
+    .locator(".product-information")
+    .evaluate((element) =>
+      Array.from(element.children).map((child) => child.id),
+    );
+  expect(sectionOrder.indexOf("product-story")).toBeLessThan(
+    sectionOrder.indexOf("purchase-panel"),
+  );
+  const imageBounds = await page.locator(".product-visual").boundingBox();
+  const detailBounds = await page.locator(".product-information").boundingBox();
+  expect(imageBounds).not.toBeNull();
+  expect(detailBounds).not.toBeNull();
+  expect(imageBounds.y + imageBounds.height).toBeLessThan(detailBounds.y);
+});
+
+test("Version A saves the fake pickup reference and total through reload", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/?version=summer");
+  await page.getByRole("radio", { name: "M", exact: true }).check();
+  await page
+    .getByRole("button", { name: "Add to demo bag", exact: true })
+    .click();
+  await page.getByRole("radio", { name: "Pickup simulation" }).check();
+  await page
+    .getByRole("checkbox", {
+      name: "I understand this is a fictional demo order.",
+    })
+    .check();
+  await page.getByRole("button", { name: "Place demo order" }).click();
+
+  const reference = await page.locator("#order-reference").textContent();
+  expect(reference).toMatch(/^MSV-[A-F0-9]{8}$/);
+  await expect(page.locator("#order-total")).toHaveText("$28.00");
+
+  await page.reload();
+  await expect(page.locator("#order-history-list")).toContainText(reference);
+  await expect(page.locator("#order-history-list")).toContainText("$28.00");
+});
+
 test("keyboard: the skip link reaches main and the size controls work without a mouse", async ({
   page,
 }) => {
@@ -148,6 +304,7 @@ test("research page compares three dated apparel sources and audience hypotheses
 
 for (const route of [
   "/",
+  "/?version=everyday",
   "/styleguide.html",
   "/studio.html",
   "/research.html",

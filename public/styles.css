@@ -257,37 +257,25 @@ p + p {
 
 .product-section {
   display: grid;
-  grid-template-columns: 1.13fr 1fr;
-  gap: clamp(3rem, 7vw, 8rem);
-  padding-block: var(--space-5) 5rem;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  padding-block: 2rem 4rem;
   align-items: start;
 }
 
 .product-visual {
-  position: relative;
-  isolation: isolate;
-  background: var(--color-cobalt);
-  padding: 0.75rem;
-}
-
-.product-visual::before {
-  position: absolute;
-  z-index: -1;
-  inset: 1.2rem 0.35rem 4rem 1.3rem;
-  background: var(--color-coral);
-  content: "";
-  transform: rotate(3deg);
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  background: var(--color-soft);
 }
 
 .visual-label {
-  position: absolute;
-  z-index: 1;
-  inset: 1.3rem 1.4rem auto;
   display: flex;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.45rem 0.65rem;
-  background: var(--color-coral);
+  padding: 0.8rem 1rem;
+  background: var(--color-cobalt);
+  color: var(--color-white);
   font-size: 0.6rem;
   font-weight: 650;
 }
@@ -295,8 +283,11 @@ p + p {
 .shirt-image {
   width: 100%;
   height: auto;
+  max-height: min(72vh, 720px);
+  min-height: 360px;
+  padding: 1rem clamp(1rem, 4vw, 3.5rem);
   aspect-ratio: 800 / 880;
-  background: var(--color-accent);
+  background: var(--color-soft);
   object-fit: contain;
 }
 
@@ -305,9 +296,9 @@ p + p {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 1.2rem 1.4rem;
-  border-top: 2px solid var(--color-ink);
-  background: var(--color-accent);
+  padding: 0.9rem 1rem;
+  border-top: 1px solid var(--color-line);
+  background: var(--color-paper);
   font-size: 0.59rem;
 }
 
@@ -318,19 +309,24 @@ p + p {
 }
 
 .product-information {
-  max-width: 530px;
-  padding-block: 1rem;
+  max-width: 500px;
+  padding-block: 0.4rem;
 }
 
 .product-information h1 {
-  margin-top: 1.6rem;
+  margin-top: 1rem;
+  font-family: var(--font-body);
+  font-size: clamp(2rem, 3.4vw, 3.25rem);
+  font-weight: 650;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
 }
 
 .product-intro {
-  font-size: 1.2rem;
+  font-size: 1rem;
   line-height: 1.5;
-  margin-top: 1.8rem;
-  letter-spacing: -0.025em;
+  margin-top: 1rem;
+  letter-spacing: 0;
 }
 
 .feature-pills {
@@ -341,20 +337,18 @@ p + p {
 }
 
 .feature-pills span {
-  padding: 0.45rem 0.7rem;
+  padding: 0.35rem 0.6rem;
   border: 1px solid var(--color-line);
-  border-radius: 0;
-  background: var(--color-accent);
-  font-family: var(--font-mono);
-  font-size: 0.59rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  border-radius: 2px;
+  background: var(--color-soft);
+  font-size: 0.72rem;
+  letter-spacing: 0;
   color: var(--color-ink);
 }
 
 .product-description {
   margin-top: 0.6rem;
-  font-size: 0.88rem;
+  font-size: 0.82rem;
   max-width: 430px;
 }
 
@@ -363,13 +357,13 @@ p + p {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  margin-block: 2rem 1.5rem;
-  padding-bottom: 1.2rem;
+  margin-block: 1.35rem 1.1rem;
+  padding-bottom: 0.9rem;
   border-bottom: 1px solid var(--color-line);
 }
 
 .price {
-  font-size: 1.65rem;
+  font-size: 1.5rem;
   letter-spacing: -0.04em;
   font-weight: 600;
 }
@@ -385,6 +379,35 @@ p + p {
 .price-row .micro-label {
   color: var(--color-muted);
   font-size: 0.6rem;
+}
+
+.product-color {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 0 1.15rem;
+  font-size: 0.78rem;
+}
+
+.product-color > span {
+  color: var(--color-muted);
+}
+
+.product-color strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 550;
+}
+
+.color-swatch-white {
+  width: 1.15rem;
+  height: 1.15rem;
+  display: inline-block;
+  border: 1px solid var(--color-line);
+  border-radius: 50%;
+  background: var(--color-white);
 }
 
 fieldset {
@@ -430,9 +453,10 @@ legend {
 .size-option span {
   display: grid;
   place-items: center;
-  min-height: 3.2rem;
+  min-height: 2.9rem;
   border: 1px solid var(--color-line);
-  background: var(--color-paper);
+  border-radius: 2px;
+  background: var(--color-white);
   font-size: 0.83rem;
   transition:
     background 150ms ease,
@@ -449,9 +473,9 @@ legend {
 }
 
 .size-option input:checked + span {
-  background: var(--color-ink);
+  background: var(--color-accent);
   border-color: var(--color-ink);
-  color: var(--color-paper);
+  color: var(--color-ink);
 }
 
 .size-option input:hover + span {
@@ -1018,7 +1042,7 @@ legend {
   }
 
   .product-information h1 {
-    font-size: clamp(3.4rem, 7vw, 5rem);
+    font-size: clamp(2.25rem, 4vw, 3rem);
   }
 
   .product-information {
@@ -1116,6 +1140,8 @@ legend {
 
   .shirt-image {
     max-height: 530px;
+    min-height: 300px;
+    padding: 0.75rem 1rem;
   }
 
   .product-information {
@@ -1124,8 +1150,8 @@ legend {
   }
 
   .product-information h1 {
-    font-size: clamp(4.2rem, 13vw, 7rem);
-    margin-top: 1rem;
+    font-size: clamp(2.2rem, 8vw, 3rem);
+    margin-top: 0.6rem;
   }
 
   .product-intro {
@@ -1343,5 +1369,299 @@ legend {
   *::after {
     transition: none !important;
     animation: none !important;
+  }
+}
+
+.version-switcher {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem 1rem;
+  margin-block: 0.8rem 1.4rem;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--color-line);
+  background: var(--color-soft);
+}
+
+.version-switcher .eyebrow,
+.version-description {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.version-switcher a {
+  display: block;
+  padding: 0.75rem;
+  border: 1px solid var(--color-line);
+  color: var(--color-ink);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.version-switcher a[aria-current="page"] {
+  border-color: var(--color-ink);
+  background: var(--color-accent);
+}
+
+.version-description {
+  color: var(--color-muted);
+  font-size: 0.76rem;
+}
+
+.product-story {
+  display: flow-root;
+}
+
+.purchase-panel {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  border: 1px solid var(--color-line);
+  background: var(--color-soft);
+}
+
+.purchase-panel .price-row {
+  margin-top: 0;
+}
+
+.purchase-panel .product-facts {
+  margin-bottom: 0;
+}
+
+.bag-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.7rem;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.bag-item p {
+  margin: 0;
+  font-size: 0.78rem;
+}
+
+.quantity-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.quantity-controls button {
+  min-width: 2rem;
+  min-height: 2rem;
+  border: 1px solid var(--color-ink);
+  background: var(--color-white);
+  color: var(--color-ink);
+  font-size: 1rem;
+}
+
+.bag-total {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-block: 1rem;
+  padding-top: 0.8rem;
+  border-top: 2px solid var(--color-ink);
+}
+
+.checkout-section,
+.history-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  border-top: 1px solid var(--color-line);
+  padding-block: 3rem;
+}
+
+.checkout-section .section-heading {
+  display: block;
+}
+
+.history-section h2,
+.business-help-section h2 {
+  margin-top: 0.6rem;
+  font-size: clamp(2rem, 3vw, 3rem);
+}
+
+.checkout-section .section-heading h2 {
+  margin-top: 0.6rem;
+  font-size: clamp(2rem, 3vw, 3rem);
+}
+
+.checkout-details {
+  padding-top: 0.2rem;
+}
+
+.checkout-option,
+.demo-confirmation {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding-block: 0.65rem;
+  font-size: 0.8rem;
+}
+
+.checkout-option {
+  border-bottom: 1px solid var(--color-line);
+  cursor: pointer;
+}
+
+.checkout-section .checkout-option input,
+.checkout-section .demo-confirmation input {
+  margin-top: 0.2rem;
+  accent-color: var(--color-cobalt);
+}
+
+.demo-confirmation {
+  margin-block: 1rem;
+}
+
+.checkout-section .button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.order-confirmation {
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--color-ink);
+  background: var(--color-accent);
+  font-size: 0.8rem;
+}
+
+.order-confirmation h3 {
+  margin-bottom: 0.6rem;
+}
+
+.order-confirmation p + p {
+  margin-top: 0.5rem;
+}
+
+.order-history-list {
+  margin: 0.8rem 0;
+  padding-left: 1.3rem;
+}
+
+.order-history-list li {
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--color-line);
+  font-size: 0.78rem;
+  overflow-wrap: anywhere;
+}
+
+.business-help-section {
+  margin-block: 1rem 3rem;
+  padding: 1.5rem;
+  background: var(--color-soft);
+}
+
+.business-help-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.4rem;
+}
+
+.business-help-list dt {
+  margin-bottom: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+}
+
+.business-help-list dd {
+  margin: 0;
+  font-size: 0.78rem;
+}
+
+@media (width <= 760px) {
+  .checkout-section,
+  .history-section {
+    grid-template-columns: 1fr;
+    gap: 1.3rem;
+    padding-block: 2rem;
+  }
+
+  .business-help-list {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+.quick-product-facts {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.1rem;
+  margin-block: 0.6rem 0.8rem;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--color-line);
+  background: var(--color-soft);
+}
+
+.quick-product-facts[hidden] {
+  display: none;
+}
+
+.quick-product-facts .quick-facts-price,
+.quick-product-facts .quick-facts-sizes {
+  margin: 0;
+  font-size: 0.78rem;
+}
+
+.quick-product-facts .eyebrow {
+  margin: 0;
+  font-size: 0.62rem;
+}
+
+.quick-product-facts .quick-facts-price strong {
+  margin-right: 0.3rem;
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+}
+
+.quick-product-facts p.quick-facts-sizes span {
+  color: var(--color-muted);
+}
+
+.quick-product-facts a {
+  margin-left: auto;
+  color: var(--color-ink);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+@media (width <= 760px) {
+  .product-information {
+    max-width: 600px;
+  }
+
+  .purchase-panel {
+    margin-top: 1.1rem;
+  }
+
+  .quick-product-facts {
+    gap: 0.4rem 0.7rem;
+    padding: 0.55rem 0.7rem;
+  }
+
+  .quick-product-facts .eyebrow {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .quick-product-facts .quick-facts-price,
+  .quick-product-facts .quick-facts-sizes,
+  .quick-product-facts a {
+    font-size: 0.7rem;
+  }
+
+  .quick-product-facts a {
+    margin-left: 0;
   }
 }
