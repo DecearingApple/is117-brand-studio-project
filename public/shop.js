@@ -62,7 +62,7 @@
     everyday: {
       title: "MASSIV shirt — everyday product-first",
       description:
-        "Version B leads with the fictional $28 price, available demo sizes, and product facts so shoppers can check essentials before reading the summer story.",
+        "Version B puts the fictional $28 price and demo sizes before the product image and summer story.",
       context: "Everyday basics / details first",
       announcement:
         "One plain white shirt, with the fictional price and demo sizes up front.",
@@ -97,9 +97,11 @@
   });
 
   const productInformation = document.querySelector(".product-information");
+  const productVisual = document.querySelector(".product-visual");
   const productStory = document.querySelector("#product-story");
   const purchasePanel = document.querySelector("#purchase-panel");
   if (version === "everyday") {
+    productVisual.before(productInformation);
     productInformation.insertBefore(purchasePanel, productStory);
   }
 

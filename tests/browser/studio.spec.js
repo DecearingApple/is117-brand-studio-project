@@ -46,7 +46,10 @@ test("Version B leads with purchase details and keeps the product story availabl
   const detailBounds = await page.locator(".product-information").boundingBox();
   expect(imageBounds).not.toBeNull();
   expect(detailBounds).not.toBeNull();
-  expect(imageBounds.x + imageBounds.width).toBeLessThan(detailBounds.x);
+  expect(detailBounds.x + detailBounds.width).toBeLessThan(imageBounds.x);
+  await expect(page.locator(".product-section > :first-child")).toHaveClass(
+    "product-information",
+  );
   await expect(
     page.getByRole("link", { name: "B / Price-and-size first" }),
   ).toHaveAttribute("aria-current", "page");
@@ -66,6 +69,15 @@ test("Version B leads with purchase details and keeps the product story availabl
   expect(sectionOrder.indexOf("purchase-panel")).toBeLessThan(
     sectionOrder.indexOf("product-story"),
   );
+
+  await page.setViewportSize({ width: 375, height: 812 });
+  const mobileImage = await page.locator(".product-visual").boundingBox();
+  const mobileDetails = await page
+    .locator(".product-information")
+    .boundingBox();
+  expect(mobileImage).not.toBeNull();
+  expect(mobileDetails).not.toBeNull();
+  expect(mobileDetails.y + mobileDetails.height).toBeLessThan(mobileImage.y);
 });
 
 test("checkout validates choices and saves the correct order through reload", async ({
@@ -147,6 +159,11 @@ test("Version A shows price and demo sizes at a glance while retaining its outdo
   expect(sectionOrder.indexOf("product-story")).toBeLessThan(
     sectionOrder.indexOf("purchase-panel"),
   );
+  const imageBounds = await page.locator(".product-visual").boundingBox();
+  const detailBounds = await page.locator(".product-information").boundingBox();
+  expect(imageBounds).not.toBeNull();
+  expect(detailBounds).not.toBeNull();
+  expect(imageBounds.y + imageBounds.height).toBeLessThan(detailBounds.y);
 });
 
 test("Version A saves the fake pickup reference and total through reload", async ({
